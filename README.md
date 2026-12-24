@@ -4,7 +4,7 @@ A TF-IDF + Multinomial Naive Bayes classifier that labels a text message as `ham
 
 ## What it does
 
-`preprocessing.py` holds one function, `clean()`, which lowercases a message, replaces anything that is not a letter, digit or space, and collapses the whitespace. The notebook and the app both import it, so a message is transformed the same way in training and at prediction time.
+`service/preprocessing.py` holds one function, `clean()`, which lowercases a message, replaces anything that is not a letter, digit or space, and collapses the whitespace. The notebook and the app both import it, so a message is transformed the same way in training and at prediction time.
 
 `notebook.ipynb` loads the SMS Spam Collection, cleans the text, removes duplicates, splits, trains a scikit-learn pipeline, evaluates it, and exports the fitted pipeline to `weights/spam_classifier.pkl`.
 
@@ -88,10 +88,12 @@ The two mistakes are not equally costly. A false negative (spam marked ham) reac
 spam-email-detection/
 ├── dataset/
 │   └── spam.csv                 # SMS Spam Collection, 5,572 rows
+├── service/
+│   ├── __init__.py              # makes service a package
+│   └── preprocessing.py         # clean(), shared by the notebook and the app
 ├── weights/
 │   └── spam_classifier.pkl      # trained TF-IDF + MultinomialNB pipeline
 ├── notebook.ipynb               # loading, EDA, cleaning, training, evaluation, export
-├── preprocessing.py             # clean(), shared by the notebook and the app
 ├── app.py                       # Streamlit demo
 ├── requirements.txt
 ├── .gitignore
@@ -109,15 +111,15 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Run it from the repository root. `app.py` imports `preprocessing.py` and loads `weights/spam_classifier.pkl`, both resolved from the working directory.
+Run it from the repository root. `app.py` does `from service.preprocessing import clean`, which resolves because `service/` is a package with an `__init__.py` and the repository root is on the path, and it loads `weights/spam_classifier.pkl` from the working directory.
 
-The notebook runs on the same `requirements.txt`. Open `notebook.ipynb` in Jupyter from the repository root, because it imports `preprocessing.py` and reads `dataset/spam.csv` the same way.
+The notebook runs on the same `requirements.txt`. Open `notebook.ipynb` in Jupyter from the repository root, because it uses the same `from service.preprocessing import clean` and reads `dataset/spam.csv` the same way.
 
 ## What I learned
 
 - **Accuracy hid a broken model.** 0.95 accuracy looked fine while the classifier was missing 42% of the spam. On an unbalanced problem the class that matters is the small one, and overall accuracy says almost nothing about it. Precision, recall and F1 for that class are what to look at.
 - **Class priors are a modelling choice, not a detail.** One argument moved spam recall from 0.58 to 0.88 in the uncleaned run. The default is not neutral when the data is unbalanced.
-- **Preprocessing has to happen in one place.** The first version cleaned the text inside the app but trained on raw messages, so the model was being served input it had never seen. Moving `clean()` into `preprocessing.py` and importing it in both places is the fix, and it is a two-line module.
+- **Preprocessing has to happen in one place.** The first version cleaned the text inside the app but trained on raw messages, so the model was being served input it had never seen. Moving `clean()` into `service/preprocessing.py` and importing it in both places is the fix, and it is a two-line module.
 - **Order of cleaning and deduplication matters.** Cleaning raised the duplicate count from 403 to 445. Deduplicating first would have let those 42 pairs through into the split.
 - **Stratify the split.** With 12% spam, an unstratified split can leave the test set with a different spam rate than the training set, and the reported numbers drift with it.
 - **A model is only useful once it can be called.** Pickling the fitted pipeline and loading it in the app is what turns the notebook into something someone else can try in ten seconds.

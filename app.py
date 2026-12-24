@@ -1,5 +1,5 @@
 import os
-import re
+from pathlib import Path
 import joblib
 import streamlit as st
 from service.preprocessing import clean
@@ -67,8 +67,8 @@ if st.button("Predict", type="primary"):
         st.warning("Please enter an SMS message first.")
     else:
         try:
-            path = os.path.join(os.getcwd(),"weights","spam_classifier.pkl")
-            model = load_artifacts(path)
+            MODEL_PATH = Path(__file__).resolve().parent / "weights" / "spam_classifier.pkl"
+            model = load_artifacts(MODEL_PATH)
             is_spam, prob, cleaned = predict(sms_text, model)
 
             if is_spam:
