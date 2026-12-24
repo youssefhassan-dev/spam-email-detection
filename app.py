@@ -2,7 +2,7 @@ import os
 import re
 import joblib
 import streamlit as st
-from preprocessing import clean
+from service.preprocessing import clean
 
 st.set_page_config(page_title="SMS Spam Detector", page_icon="📩", layout="centered")
 
