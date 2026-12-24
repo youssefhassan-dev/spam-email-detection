@@ -2,6 +2,8 @@
 
 A TF-IDF + Multinomial Naive Bayes classifier that labels a text message as `ham` or `spam`, with a Streamlit demo on top.
 
+[Live demo](https://spam-email-detection--y.streamlit.app/)
+
 ## What it does
 
 `service/preprocessing.py` holds one function, `clean()`, which lowercases a message, replaces anything that is not a letter, digit or space, and collapses the whitespace. The notebook and the app both import it, so a message is transformed the same way in training and at prediction time.
