@@ -2,15 +2,9 @@ import os
 import re
 import joblib
 import streamlit as st
+from preprocessing import clean
 
 st.set_page_config(page_title="SMS Spam Detector", page_icon="📩", layout="centered")
-
-def clean_txt(text: str) -> str:
-    text = text.lower()
-    text = re.sub(r'[^\w\s]', '', text)  
-    text = text.strip()
-    return text
-
 
 @st.cache_resource
 def load_artifacts(weights):
@@ -18,7 +12,7 @@ def load_artifacts(weights):
 
 
 def predict(message: str, pipeline):
-    cleaned = clean_txt(message)
+    cleaned = clean(message)
     batch = [cleaned]
 
     pred = pipeline.predict(batch)[0]
