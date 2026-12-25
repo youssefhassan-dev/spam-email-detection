@@ -129,10 +129,3 @@ The notebook runs on the same `requirements.txt`. Open `notebook.ipynb` in Jupyt
 ## Known limitation
 
 `clean()` keeps only `a-z`, `0-9` and whitespace, so anything outside English is turned into spaces and can end up as an empty string. An Arabic or French message would be classified as ham regardless of its content. The training data is English SMS, so this is consistent, but it is not a multilingual spam filter.
-
-## Next steps
-
-- Write Multinomial Naive Bayes from scratch (tokenize, vocabulary, counts, log probabilities, Laplace smoothing) and compare it with sklearn on identical features.
-- Add a `CountVectorizer` row so the comparison separates "my code vs the library" from "raw counts vs TF-IDF".
-- Replace the single split with k-fold cross-validation for a result that is not tied to one test set, and choose the prior inside the cross-validation loop.
-- Test the app on messages that are not from the corpus, especially short ones, to see how it behaves outside the training distribution.
