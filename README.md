@@ -2,7 +2,7 @@
  
 A machine learning app that classifies a text message as **spam** or **ham** (not spam), using TF-IDF and Multinomial Naive Bayes.
  
-**[▶ Live demo](https://spam-email-detection--y.streamlit.app/)**
+**[▶ Live demo](https://spam-sns-detection--y.streamlit.app/)**
  
 > Despite the repository name, the model is trained on **SMS messages**, not emails.
  
