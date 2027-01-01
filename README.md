@@ -48,8 +48,8 @@ Test set of 1,539 messages (189 spam):
 ## Getting Started
  
 ```bash
-git clone https://github.com/youssefhassan-dev/spam-email-detection.git
-cd spam-email-detection
+git clone https://github.com/youssefhassan-dev/spam-sms-detection.git
+cd spam-sms-detection
  
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -68,7 +68,7 @@ jupyter notebook notebook.ipynb
 ## Project Structure
  
 ```
-spam-email-detection/
+spam-sms-detection/
 ├── app.py                    # Streamlit app
 ├── notebook.ipynb            # Exploration, training and evaluation
 ├── requirements.txt
