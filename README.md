@@ -4,8 +4,6 @@ A machine learning app that classifies a text message as **spam** or **ham** (no
  
 **[▶ Live demo](https://spam-sns-detection--y.streamlit.app/)**
  
-> Despite the repository name, the model is trained on **SMS messages**, not emails.
- 
 ## Features
  
 - Type a message or pick a sample
@@ -28,14 +26,6 @@ Test set of 1,539 messages (189 spam):
 | ---------------- | ------------: | -------------: |
 | **Actual ham**   |         1,341 |              9 |
 | **Actual spam**  |            30 |            159 |
- 
-**5-fold cross-validation** (mean ± standard deviation):
- 
-| Accuracy    | Spam precision | Spam recall | Spam F1     |
-| ----------- | -------------- | ----------- | ----------- |
-| 0.975 ± 0.004 | 0.940 ± 0.014 | 0.854 ± 0.025 | 0.895 ± 0.019 |
- 
-> The class prior was chosen after looking at results on this dataset, so these scores may be slightly optimistic.
  
 ## How It Works
  
