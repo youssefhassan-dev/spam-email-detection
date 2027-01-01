@@ -84,7 +84,7 @@ spam-sms-detection/
 ## Limitations
  
 - English only: the cleaning step removes non-Latin text such as Arabic
-- Not tested on real emails
+- Not tested outside the UCI dataset
 - About 16% of spam in the test set was missed
 
 ## Author
